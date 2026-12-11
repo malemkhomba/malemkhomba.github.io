@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+    <title>{% block title %}GitHub Profile Search{% endblock %}</title>
+    <meta name="description" content="{% block description %}Search and discover public GitHub profiles.{% endblock %}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">GitHub Profile Search</a>
+      <form class="search" action="/search" method="get">
+        <input name="username" type="search" placeholder="GitHub username" aria-label="GitHub username" required>
+        <button type="submit">Search</button>
+      </form>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+  </body>
+</html>

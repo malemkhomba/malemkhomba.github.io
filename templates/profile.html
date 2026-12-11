@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.name }} (@{{ profile.login }}) - GitHub Profile{% endblock %}
+{% block description %}{{ profile.bio or ('View the public GitHub profile for ' + profile.name + '.') }}{% endblock %}
+{% block head %}
+  <link rel="canonical" href="{{ base_url }}/profile/{{ profile.login }}">
+  <script type="application/ld+json">{{ seo_markup | safe }}</script>
+{% endblock %}
+{% block content %}
+  <article class="profile">
+    {% if profile.avatar_url %}<img src="{{ profile.avatar_url }}" alt="{{ profile.name }}" width="160" height="160">{% endif %}
+    <h1>{{ profile.name }}</h1>
+    <p class="handle">@{{ profile.login }}</p>
+    {% if profile.bio %}<p>{{ profile.bio }}</p>{% endif %}
+    <a class="github-link" href="{{ profile.html_url }}" rel="noopener" target="_blank">View on GitHub</a>
+  </article>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Search GitHub Profiles{% endblock %}
+{% block description %}Find public GitHub profiles and view their developer information.{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>Find a GitHub profile</h1>
+    <p>Search public GitHub users by username.</p>
+  </section>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if profiles %}
+    <h2>Indexed profiles</h2>
+    <div class="profiles">
+      {% for profile in profiles %}
+        <a class="card" href="/profile/{{ profile.username }}">
+          <strong>{{ profile.name }}</strong>
+          <span>@{{ profile.username }}</span>
+          {% if profile.bio %}<p>{{ profile.bio }}</p>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}
