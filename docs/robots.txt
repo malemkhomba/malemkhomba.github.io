@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://malemkhomba.github.io/sitemap.xml
+LLMS: https://malemkhomba.github.io/llms.txt
